@@ -1,20 +1,17 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import { Mail, Linkedin, MapPin, Building2 } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { PageHero } from "@/components/page-hero"
 import { Card, CardContent } from "@/components/ui/card"
-import { InquiryForm } from "@/components/inquiry-form"
+import { InquiryFormWrapper } from "@/components/inquiry-form-wrapper"
 import { company } from "@/lib/data/site"
 
 export const metadata: Metadata = {
   title: "Contact | Q & Q",
   description:
     "Send an inquiry to Shanghai Q & Q Business Consulting Co. Ltd. Request a datasheet, ask a technical question, or discuss supply.",
-}
-
-interface ContactPageProps {
-  searchParams: Promise<{ interest?: string; product?: string }>
 }
 
 const contactCards = [
@@ -42,11 +39,7 @@ const contactCards = [
   },
 ]
 
-export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const sp = await searchParams
-  const defaultInterest = sp.interest
-  const defaultProduct = sp.product
-
+export default function ContactPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SiteHeader />
@@ -117,7 +110,9 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                       Static prototype — final implementation will connect to email or a form service.
                     </p>
                     <div className="mt-6">
-                      <InquiryForm defaultInterest={defaultInterest} defaultProduct={defaultProduct} />
+                      <Suspense>
+                        <InquiryFormWrapper />
+                      </Suspense>
                     </div>
                   </CardContent>
                 </Card>

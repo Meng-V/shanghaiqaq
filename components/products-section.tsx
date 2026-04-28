@@ -186,16 +186,30 @@ export function ProductsSection() {
                     </div>
 
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                      <Button asChild>
-                        <Link href="#contact">
-                          Ask About This Category
-                          <ArrowRight className="h-4 w-4" />
-                        </Link>
-                      </Button>
-                      {cat.id === "testing-equipment" && (
-                        <Button asChild variant="outline">
-                          <Link href="#featured">View Featured Instruments</Link>
-                        </Button>
+                      {cat.id === "testing-equipment" ? (
+                        <>
+                          <Button asChild>
+                            <Link href="/products/testing-equipment">
+                              View Testing Equipment
+                              <ArrowRight className="h-4 w-4" />
+                            </Link>
+                          </Button>
+                          <Button asChild variant="outline">
+                            <Link href="/products">Browse All Products</Link>
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <Button asChild>
+                            <Link href="/products">
+                              View Details
+                              <ArrowRight className="h-4 w-4" />
+                            </Link>
+                          </Button>
+                          <Button asChild variant="outline">
+                            <Link href="/#contact">Ask About This Category</Link>
+                          </Button>
+                        </>
                       )}
                     </div>
                   </CardContent>

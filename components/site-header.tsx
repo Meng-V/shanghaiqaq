@@ -7,12 +7,13 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const navItems = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#products", label: "Products" },
-  { href: "#featured", label: "Instruments" },
-  { href: "#catalogue", label: "Catalogue" },
-  { href: "#contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/products", label: "Products" },
+  { href: "/products/testing-equipment", label: "Testing Equipment" },
+  { href: "/services", label: "Services" },
+  { href: "/#catalogue", label: "Catalogue" },
+  { href: "/#contact", label: "Contact" },
 ]
 
 export function SiteHeader() {
@@ -21,7 +22,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="container flex h-16 items-center justify-between md:h-20">
-        <Link href="#home" className="flex items-center gap-3" aria-label="Q & Q home">
+        <Link href="/" className="flex items-center gap-3" aria-label="Q & Q home">
           <div className="flex h-10 w-10 items-center justify-center rounded-md bg-primary text-primary-foreground">
             <span className="font-mono text-sm font-semibold tracking-tight">Q&amp;Q</span>
           </div>
@@ -31,7 +32,7 @@ export function SiteHeader() {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-6 xl:flex" aria-label="Main">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -45,7 +46,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="#contact">
+            <Link href="/#contact">
               Request Information
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -53,7 +54,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border xl:hidden"
             aria-label="Toggle menu"
             aria-expanded={open}
           >
@@ -64,7 +65,7 @@ export function SiteHeader() {
 
       <div
         className={cn(
-          "border-t border-border bg-background lg:hidden",
+          "border-t border-border bg-background xl:hidden",
           open ? "block" : "hidden",
         )}
       >
@@ -80,7 +81,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Button asChild className="mt-3 w-full sm:hidden">
-            <Link href="#contact" onClick={() => setOpen(false)}>
+            <Link href="/#contact" onClick={() => setOpen(false)}>
               Request Information
             </Link>
           </Button>

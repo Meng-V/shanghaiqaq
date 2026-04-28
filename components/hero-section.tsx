@@ -1,45 +1,45 @@
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Download, ShieldCheck } from "lucide-react"
+import { ArrowRight, MessageCircle, ShieldCheck } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 
 const trustBadges = [
-  "Paper & Board Testing",
-  "Packaging Quality Control",
+  "Consumables",
   "AI Visual Inspection",
-  "Industrial Supply",
-  "Technical Consulting",
+  "Testing Equipment",
+  "PE-Coated Paper",
+  "Die Making Materials",
 ]
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative overflow-hidden border-b border-border bg-background">
+    <section className="relative overflow-hidden border-b border-border bg-background">
       <div className="container relative grid gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-10 lg:py-28">
         <div className="lg:col-span-6 lg:pr-6">
           <Badge variant="accent" className="mb-6 gap-1.5 px-3 py-1 text-xs font-semibold uppercase tracking-wider">
             <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-            Industrial Supply &amp; Testing Solutions
+            Industrial Supply for Paper &amp; Packaging
           </Badge>
           <h1 className="text-balance text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-            Packaging, Paper, and Quality Testing Solutions
+            Packaging, Paper, and Quality-Control Solutions
           </h1>
           <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Q &amp; Q supplies testing instruments, packaging materials, AI visual inspection systems, and technical
-            solutions for paper, packaging, printing, and quality-control applications.
+            Q &amp; Q supplies consumables, AI visual inspection systems, testing equipment, PE-coated paper, and
+            die-making materials for packaging, paper, printing, and converting applications.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
-              <Link href="#products">
-                Explore Products
+              <Link href="#product-lines">
+                Explore Product Lines
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="#catalogue">
-                <Download className="h-4 w-4" />
-                Download Catalogue
+              <Link href="/contact">
+                <MessageCircle className="h-4 w-4" />
+                Contact Us
               </Link>
             </Button>
           </div>
@@ -68,11 +68,11 @@ export function HeroSection() {
           <div className="absolute -bottom-6 left-6 hidden rounded-lg border border-border bg-background p-4 shadow-md sm:block lg:left-auto lg:right-6">
             <div className="flex items-center gap-4">
               <div className="flex h-10 w-10 items-center justify-center rounded-md bg-accent/15">
-                <span className="font-mono text-sm font-semibold text-accent-foreground">14+</span>
+                <span className="font-mono text-sm font-semibold text-accent-foreground">5</span>
               </div>
               <div>
-                <p className="text-sm font-semibold text-foreground">Featured testing instruments</p>
-                <p className="text-xs text-muted-foreground">Calibrated for industry standards</p>
+                <p className="text-sm font-semibold text-foreground">Product families</p>
+                <p className="text-xs text-muted-foreground">Across packaging &amp; paper</p>
               </div>
             </div>
           </div>

@@ -2,20 +2,21 @@ import Link from "next/link"
 import { Mail, MessageCircle, MapPin } from "lucide-react"
 
 const productLinks = [
-  "Testing Equipment",
-  "AI Visual Inspection Systems",
-  "Consumables",
-  "PE-Coated Paper",
-  "Die Making Materials",
+  { label: "Testing Equipment", href: "/products/testing-equipment" },
+  { label: "AI Visual Inspection Systems", href: "/products" },
+  { label: "Consumables", href: "/products" },
+  { label: "PE-Coated Paper", href: "/products" },
+  { label: "Die Making Materials", href: "/products" },
 ]
 
 const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Products", href: "#products" },
-  { label: "Featured Instruments", href: "#featured" },
-  { label: "Catalogue", href: "#catalogue" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/#about" },
+  { label: "Products", href: "/products" },
+  { label: "Testing Equipment", href: "/products/testing-equipment" },
+  { label: "Services", href: "/services" },
+  { label: "Catalogue", href: "/#catalogue" },
+  { label: "Contact", href: "/#contact" },
 ]
 
 export function SiteFooter() {
@@ -24,7 +25,7 @@ export function SiteFooter() {
       <div className="container py-16">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <Link href="#home" className="flex items-center gap-3" aria-label="Q & Q home">
+            <Link href="/" className="flex items-center gap-3" aria-label="Q & Q home">
               <div className="flex h-11 w-11 items-center justify-center rounded-md bg-accent text-accent-foreground">
                 <span className="font-mono text-sm font-semibold tracking-tight">Q&amp;Q</span>
               </div>
@@ -45,12 +46,12 @@ export function SiteFooter() {
             </p>
             <ul className="mt-5 flex flex-col gap-3">
               {productLinks.map((p) => (
-                <li key={p}>
+                <li key={p.label}>
                   <Link
-                    href="#products"
+                    href={p.href}
                     className="text-sm text-primary-foreground/80 transition-colors hover:text-primary-foreground"
                   >
-                    {p}
+                    {p.label}
                   </Link>
                 </li>
               ))}
